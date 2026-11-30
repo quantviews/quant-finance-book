@@ -33,6 +33,15 @@
 - [CSV эмитентов для работы без сети](04-accounting-data/data/issuers_2018_2025.csv) и [выборка RFSD](https://github.com/quantviews/quant-finance-book/raw/main/data/rfsd_sample.parquet): сохранить в папку `data` рядом с ноутбуком.
 - [Описание занятия и сборка](04-accounting-data/README.md).
 
+## Пятое занятие · 4 декабря 2026 · отраслевой анализ
+
+Лекция по главе 6: разложение DuPont, гипербола ROA, рычаг, концентрация (CR5, HHI, кривая Лоренца), лидеры и остальные (критерий Манна – Уитни), сбалансированная панель, структура балансов; проект 1 – из чего состоит работа. Практика: вопрос проекта 1 для своего класса ОКВЭД по выборке книги. Дома – для темы проекта по полному RFSD.
+
+- [Презентация HTML: скачать](https://raw.githubusercontent.com/quantviews/quant-finance-book/main/lessons/05-industry-analysis/lecture.html) и открыть сохранённый файл в браузере.
+- [Ноутбук практики](05-industry-analysis/practice-05.ipynb).
+- [Выборка RFSD](https://github.com/quantviews/quant-finance-book/raw/main/data/rfsd_sample.parquet): сохранить в папку `data` рядом с ноутбуком.
+- [Описание занятия и сборка](05-industry-analysis/README.md).
+
 ## Единый стиль презентаций
 
 Все занятия используют `lessons/_shared/hse-lesson.scss`, `fonts.css` и `hse-logo.png`. Правки оформления вносятся только в общие файлы, затем презентации пересобираются.

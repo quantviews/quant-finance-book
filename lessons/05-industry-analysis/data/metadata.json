@@ -1,0 +1,16 @@
+{
+  "lesson_date": "2026-12-04",
+  "sample": {
+    "url": "https://raw.githubusercontent.com/quantviews/quant-finance-book/6a42857136078f2a01d5e0d85c9d9cf211b14fce/data/rfsd_sample.parquet",
+    "sha256": "9b0171a181556c0df0db07397f49a2017b2f25b2108403318f95394203c7557a",
+    "description": "выборка книги: классы ОКВЭД 10, 41, 47, 49, 62, выручка ≥ 1 млрд руб. хотя бы в одном году 2018–2025"
+  },
+  "full_rfsd": {
+    "hf_revision": "bde9b8b129a8be582b66de4e30ed79c9187a8515",
+    "years": [
+      2023,
+      2024,
+      2025
+    ]
+  }
+}
