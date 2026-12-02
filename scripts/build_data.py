@@ -54,14 +54,15 @@ def write(df: pl.DataFrame, name: str, out: Path) -> None:
     print(f"{name:22s} {df.height:>9,d} строк  {path.stat().st_size / 1e6:6.2f} МБ")
 
 
-def build_core(out: Path) -> dict:
+def build_core(out: Path, until: dt.date | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
+    cut = (lambda df, col="date": df.filter(pl.col(col) <= until)) if until else (lambda df, col="date": df)
 
-    s = stocks.read_stocks(merge_renames=True, split_adjusted=True)
+    s = cut(stocks.read_stocks(merge_renames=True, split_adjusted=True))
     s = s.drop([c for c in ("source_ticker",) if c in s.columns]).sort("ticker", "date")
     write(s, "stocks.parquet", out)
 
-    raw = stocks.read_stocks(tickers=RAW_EXAMPLES, merge_renames=False, split_adjusted=False)
+    raw = cut(stocks.read_stocks(tickers=RAW_EXAMPLES, merge_renames=False, split_adjusted=False))
     write(raw.sort("ticker", "date"), "stocks_raw.parquet", out)
 
     idx = lake.query(
@@ -70,19 +71,20 @@ def build_core(out: Path) -> dict:
             where SECID in ({", ".join(repr(t) for t in INDEXES)})
             order by ticker, date"""
     )
-    write(idx, "indexes.parquet", out)
+    write(cut(idx), "indexes.parquet", out)
 
     divs = []
     for f in sorted(DIVIDENDS.glob("*.csv")):
         d = pl.read_csv(f, try_parse_dates=True).with_columns(ticker=pl.lit(f.stem))
         divs.append(d.select("ticker", pl.all().exclude("ticker")))
+    # Дивиденды не обрезаем: в снимке есть и объявленные выплаты после конца цен.
     write(pl.concat(divs, how="diagonal_relaxed").sort("ticker", "closing_date"),
           "dividends.parquet", out)
 
     kr = pl.read_csv(MOEXUTILS / "metadata" / "key_rate.csv", try_parse_dates=True)
     write(kr, "key_rate.parquet", out)
-    write(rates.read_ruonia(), "ruonia.parquet", out)
-    write(lake.query("select * from lake.zcyc_yields order by date, period"), "zcyc.parquet", out)
+    write(cut(rates.read_ruonia()), "ruonia.parquet", out)
+    write(cut(lake.query("select * from lake.zcyc_yields order by date, period")), "zcyc.parquet", out)
 
     for name in ("sectors", "splits", "renames", "delisted"):
         shutil.copy(MOEXUTILS / "metadata" / f"{name}.csv", out / f"{name}.csv")
@@ -120,6 +122,8 @@ def main() -> None:
     ap.add_argument("--rfsd", action="store_true", help="выгрузить также данные RFSD из проекта rfsd")
     ap.add_argument("--rfsd-only", action="store_true",
                     help="только RFSD, не пересобирая данные биржи (числа в главах 2–4 не изменятся)")
+    ap.add_argument("--until", type=dt.date.fromisoformat,
+                    help="обрезать снимок этой датой (YYYY-MM-DD), чтобы обновить данные, не сдвигая конец периода")
     args = ap.parse_args()
 
     if args.rfsd_only:
@@ -127,7 +131,7 @@ def main() -> None:
         return
     if args.rfsd:
         build_rfsd(BOOK / "data")
-    info = build_core(BOOK / "data")
+    info = build_core(BOOK / "data", args.until)
     info["built"] = dt.date.today().isoformat()
     (BOOK / "data" / "snapshot.json").write_text(json.dumps(info, ensure_ascii=False, indent=2))
     if args.full:
