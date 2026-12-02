@@ -726,11 +726,11 @@ kad.arbitr.ru, service.nalog.ru, ГИР БО (bo.nalog.ru), checko, list-org (М
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>[<span class="st">"CSV"</span>, <span class="st">"Parquet"</span>])</span>
 <span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>formats.<span class="bu">round</span>(<span class="dv">2</span>)</span>
 <span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          размер, МБ  чтение, с</span></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CSV           35.69       0.21</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Parquet       14.91       0.03</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CSV           35.72       0.22</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Parquet       14.93       0.03</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Таблица из 311&nbsp;631 строки в формате CSV занимает в 2 раза больше места и читается в 8 раз дольше, чем в Parquet. Кроме того, Parquet позволяет читать только нужные столбцы и строки, не загружая файл целиком, – это особенно важно для больших наборов данных, например отчётности сотен тысяч компаний в части II. Поэтому данные книги хранятся в Parquet, а CSV мы используем для небольших справочников и обмена с другими программами.</p>
+<p>Таблица из 311&nbsp;631 строки в формате CSV занимает в 2 раза больше места и читается в 6 раз дольше, чем в Parquet. Кроме того, Parquet позволяет читать только нужные столбцы и строки, не загружая файл целиком, – это особенно важно для больших наборов данных, например отчётности сотен тысяч компаний в части II. Поэтому данные книги хранятся в Parquet, а CSV мы используем для небольших справочников и обмена с другими программами.</p>
 <p>Для работы с большими таблицами наряду с pandas мы будем использовать библиотеку <strong>Polars</strong>. Она быстрее pandas на больших данных и умеет выполнять запросы «лениво»: сначала строит план вычислений, а затем читает из файла только то, что нужно для результата.</p>
 </section><section id="sec-book-data" class="level2" data-number="2.7"><h2 data-number="2.7" class="anchored" data-anchor-id="sec-book-data">
 <span class="header-section-number">2.7</span> Данные этой книги</h2>

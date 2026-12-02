@@ -477,7 +477,7 @@ window.Quarto = {
   
 
 
-</header><p>Представьте, что студент приносит на семинар модель градиентного бустинга для дневной доходности индекса Мосбиржи. 15 признаков: лаги доходности, скользящие средние, волатильность, индекс относительной силы, оборот торгов, день недели. Модель проверена честно, на кросс-валидации для временных рядов, где каждый тестовый период идёт после обучающего. Результат на 4&nbsp;910 днях вне выборки: <span class="math inline">\(R^2 =\)</span> 0,59, знак доходности угадан в 86% дней. Если бы это было правдой, автор модели очень быстро стал бы очень богатым человеком.</p>
+</header><p>Представьте, что студент приносит на семинар модель градиентного бустинга для дневной доходности индекса Мосбиржи. 15 признаков: лаги доходности, скользящие средние, волатильность, индекс относительной силы, оборот торгов, день недели. Модель проверена честно, на кросс-валидации для временных рядов, где каждый тестовый период идёт после обучающего. Результат на 4&nbsp;935 днях вне выборки: <span class="math inline">\(R^2 =\)</span> 0,58, знак доходности угадан в 86% дней. Если бы это было правдой, автор модели очень быстро стал бы очень богатым человеком.</p>
 <p>Это неправда. В предыдущих главах мы видели, что линейная автокорреляция дневных доходностей индекса близка к нулю, а простые модели вне выборки не превосходят историческое среднее. Нелинейная модель могла бы найти то, что пропустили линейные, но не в таком масштабе. Ошибка в данных: несколько признаков посчитаны по окну, которое включает тот самый день, доходность которого модель должна предсказать. Модель не прогнозирует, а вычисляет ответ из подсказки.</p>
 <p>Эта глава о том, как применять машинное обучение к финансовым рядам и не обмануть себя. Методы машинного обучения сами по себе не сложнее эконометрики, и современные библиотеки делают их применение делом нескольких строк. Трудность в другом: финансовые данные упорядочены во времени, сигнала в них мало, а шума много. Поэтому главная часть работы – правильно поставить задачу, построить признаки без заглядывания в будущее и проверить модель так, чтобы проверка имитировала реальное использование.</p>
 <div class="callout callout-style-simple callout-note callout-titled" title="В этой главе">
@@ -729,23 +729,23 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 </details><div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_8f353" class="caption-top table table-sm table-striped small">
+<table id="T_7321a" class="caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_8f353_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">R² вне выборки</th>
+<th id="T_7321a_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">R² вне выборки</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<th id="T_8f353_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Случайные фолды (перемешивание)</th>
-<td id="T_8f353_row0_col0" class="data row0 col0">0,31</td>
+<th id="T_7321a_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Случайные фолды (перемешивание)</th>
+<td id="T_7321a_row0_col0" class="data row0 col0">0,31</td>
 </tr>
 <tr class="even">
-<th id="T_8f353_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Расширяющееся окно</th>
-<td id="T_8f353_row1_col0" class="data row1 col0">−0,29</td>
+<th id="T_7321a_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Расширяющееся окно</th>
+<td id="T_7321a_row1_col0" class="data row1 col0">−0,29</td>
 </tr>
 <tr class="odd">
-<th id="T_8f353_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Расширяющееся окно, разрыв 20 дней</th>
-<td id="T_8f353_row2_col0" class="data row2 col0">−0,30</td>
+<th id="T_7321a_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Расширяющееся окно, разрыв 20 дней</th>
+<td id="T_7321a_row2_col0" class="data row2 col0">−0,31</td>
 </tr>
 </tbody>
 </table>
@@ -799,31 +799,31 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 <div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_f0432" class="cell caption-top table table-sm table-striped small">
+<table id="T_e5207" class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_f0432_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">R² против нуля</th>
-<th id="T_f0432_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">R² против среднего</th>
-<th id="T_f0432_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Доля угаданных знаков</th>
+<th id="T_e5207_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">R² против нуля</th>
+<th id="T_e5207_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">R² против среднего</th>
+<th id="T_e5207_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Доля угаданных знаков</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<th id="T_f0432_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Историческое среднее</th>
-<td id="T_f0432_row0_col0" class="data row0 col0">−0,001</td>
-<td id="T_f0432_row0_col1" class="data row0 col1">0,000</td>
-<td id="T_f0432_row0_col2" class="data row0 col2">0,520</td>
+<th id="T_e5207_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Историческое среднее</th>
+<td id="T_e5207_row0_col0" class="data row0 col0">−0,001</td>
+<td id="T_e5207_row0_col1" class="data row0 col1">0,000</td>
+<td id="T_e5207_row0_col2" class="data row0 col2">0,520</td>
 </tr>
 <tr class="even">
-<th id="T_f0432_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Гребневая регрессия</th>
-<td id="T_f0432_row1_col0" class="data row1 col0">−0,015</td>
-<td id="T_f0432_row1_col1" class="data row1 col1">−0,014</td>
-<td id="T_f0432_row1_col2" class="data row1 col2">0,498</td>
+<th id="T_e5207_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Гребневая регрессия</th>
+<td id="T_e5207_row1_col0" class="data row1 col0">−0,014</td>
+<td id="T_e5207_row1_col1" class="data row1 col1">−0,013</td>
+<td id="T_e5207_row1_col2" class="data row1 col2">0,501</td>
 </tr>
 <tr class="odd">
-<th id="T_f0432_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">LightGBM</th>
-<td id="T_f0432_row2_col0" class="data row2 col0">−0,044</td>
-<td id="T_f0432_row2_col1" class="data row2 col1">−0,044</td>
-<td id="T_f0432_row2_col2" class="data row2 col2">0,519</td>
+<th id="T_e5207_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">LightGBM</th>
+<td id="T_e5207_row2_col0" class="data row2 col0">−0,053</td>
+<td id="T_e5207_row2_col1" class="data row2 col1">−0,053</td>
+<td id="T_e5207_row2_col2" class="data row2 col2">0,517</td>
 </tr>
 </tbody>
 </table>
@@ -832,7 +832,7 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 </figure>
 </div>
 </div>
-<p>Обе модели проигрывают даже нулевому прогнозу: <span class="math inline">\(R^2\)</span> гребневой регрессии – −0,015, бустинга – −0,044. Бустинг проигрывает сильнее: гибкая модель находит в обучающих данных больше закономерностей, которые оказываются шумом. Доля угаданных знаков у бустинга, 51,9%, почти совпадает с долей дней роста, 52,0%, – того же добился бы прогноз «завтра рост».</p>
+<p>Обе модели проигрывают даже нулевому прогнозу: <span class="math inline">\(R^2\)</span> гребневой регрессии – −0,014, бустинга – −0,053. Бустинг проигрывает сильнее: гибкая модель находит в обучающих данных больше закономерностей, которые оказываются шумом. Доля угаданных знаков у бустинга, 51,7%, почти совпадает с долей дней роста, 52,0%, – того же добился бы прогноз «завтра рост».</p>
 <p>Это ожидаемый результат, а не неудача метода. <span class="citation" data-cites="gu2020">Gu и др. (<a href="references.html#ref-gu2020" role="doc-biblioref">2020 г.</a>)</span> показали, что машинное обучение действительно помогает прогнозировать доходности американских акций. Но это прогноз в <em>поперечном</em> разрезе: какие из тысяч акций в следующем месяце вырастут сильнее других. Предсказать, куда пойдёт весь рынок завтра, гораздо труднее, и даже в лучших работах <span class="math inline">\(R^2\)</span> вне выборки измеряется долями процента.</p>
 <div class="no-row-height column-margin column-container"></div></section></section><section id="sec-ml-volatility" class="level2 page-columns page-full" data-number="9.5"><h2 data-number="9.5" class="anchored" data-anchor-id="sec-ml-volatility">
 <span class="header-section-number">9.5</span> Где сигнал есть: прогноз волатильности</h2>
@@ -895,32 +895,32 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 <div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_b4707" class="cell caption-top table table-sm table-striped small">
+<table id="T_6c058" class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_b4707_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">RMSE</th>
-<th id="T_b4707_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">R²</th>
+<th id="T_6c058_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">RMSE</th>
+<th id="T_6c058_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">R²</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<th id="T_b4707_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Последняя неделя</th>
-<td id="T_b4707_row0_col0" class="data row0 col0">1,086</td>
-<td id="T_b4707_row0_col1" class="data row0 col1">−0,000</td>
+<th id="T_6c058_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Последняя неделя</th>
+<td id="T_6c058_row0_col0" class="data row0 col0">1,086</td>
+<td id="T_6c058_row0_col1" class="data row0 col1">−0,006</td>
 </tr>
 <tr class="even">
-<th id="T_b4707_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">HAR</th>
-<td id="T_b4707_row1_col0" class="data row1 col0">0,897</td>
-<td id="T_b4707_row1_col1" class="data row1 col1">0,317</td>
+<th id="T_6c058_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">HAR</th>
+<td id="T_6c058_row1_col0" class="data row1 col0">0,896</td>
+<td id="T_6c058_row1_col1" class="data row1 col1">0,315</td>
 </tr>
 <tr class="odd">
-<th id="T_b4707_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">LightGBM (d, w, m)</th>
-<td id="T_b4707_row2_col0" class="data row2 col0">0,925</td>
-<td id="T_b4707_row2_col1" class="data row2 col1">0,274</td>
+<th id="T_6c058_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">LightGBM (d, w, m)</th>
+<td id="T_6c058_row2_col0" class="data row2 col0">0,925</td>
+<td id="T_6c058_row2_col1" class="data row2 col1">0,271</td>
 </tr>
 <tr class="even">
-<th id="T_b4707_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">LightGBM (все признаки)</th>
-<td id="T_b4707_row3_col0" class="data row3 col0">0,913</td>
-<td id="T_b4707_row3_col1" class="data row3 col1">0,293</td>
+<th id="T_6c058_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">LightGBM (все признаки)</th>
+<td id="T_6c058_row3_col0" class="data row3 col0">0,913</td>
+<td id="T_6c058_row3_col1" class="data row3 col1">0,290</td>
 </tr>
 </tbody>
 </table>
@@ -946,7 +946,7 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 <span><span class="va">har</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">d</span> <span class="op">+</span> <span class="va">w</span> <span class="op">+</span> <span class="va">m</span>, data <span class="op">=</span> <span class="va">har_data</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">har</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>   <span class="co"># вес месячной компоненты – наибольший</span></span>
 <span><span class="co">#&gt; (Intercept)           d           w           m </span></span>
-<span><span class="co">#&gt;      -0.071       0.006       0.184       0.606</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;      -0.073       0.005       0.181       0.610</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -958,9 +958,9 @@ r_t = 5 \cdot \text{ma5}_t - r_{t-1} - r_{t-2} - r_{t-3} - r_{t-4}.
 <span class="header-section-number">9.6</span> От прогноза к стратегии</h2>
 <p>Прогноз сам по себе не приносит денег, деньги приносит основанное на нём решение. Простейшее решение – быть в рынке, когда модель прогнозирует рост, и вне рынка, когда падение. Посчитаем среднегодовую лог-доходность такой стратегии для бустинга из раздела <a href="#sec-ml-returns" class="quarto-xref"><span>9.4</span></a> и сравним с покупкой и удержанием индекса.</p>
 <p>Здесь это предварительная оценка решений по прогнозу, ещё не исполнимый бэктест: умножение знака прогноза на следующую доходность предполагает вход уже по цене закрытия, на которой рассчитаны признаки. Доступность такого исполнения отдельно не доказана. В разделе <a href="15-backtesting.html#sec-backtest-timing" class="quarto-xref"><span>15.2</span></a> зададим явную задержку сделки; до этой проверки числа ниже нельзя считать достижимой торговой доходностью.</p>
-<p>Результат удивляет. При <span class="math inline">\(R^2\)</span> ниже нуля стратегия на прогнозах LightGBM приносит 7,0% в год против 3,6% у индекса. Мы перебрали 18 сочетаний гиперпараметров, и в 16 из них стратегия обгоняет индекс; годовая доходность колеблется от 2,9% до 10,1%. Неужели модель всё-таки что-то нашла?</p>
-<p>Разберём, откуда преимущество. Из 3,3 п. п. годового преимущества 2,8 п. п. даёт один-единственный день: накануне 24 февраля 2022 г. модель оказалась вне рынка, и стратегия избежала падения индекса на 33% (лог-доходность −0,40). После сильного падения и всплеска волатильности 21–22 февраля модель прогнозировала отрицательную доходность, и это совпало с одним из крупнейших обвалов в истории рынка. Совпадение осмысленное (при высокой волатильности модель осторожнее), но построено на одном эпизоде, который не повторится в той же форме.</p>
-<p>Кроме того, стратегия меняет позицию около 99 раз в год. Если каждая смена позиции стоит 0,1% (комиссии и спред), годовая доходность стратегии падает до −2,9%, ниже, чем у индекса. И наконец, сравнение неполное: индекс IMOEX не учитывает дивиденды, которые получает держатель акций, а деньги вне рынка в нашем расчёте не приносят дохода, хотя на самом деле их можно разместить по ставке денежного рынка. Как правильно учитывать бенчмарк, издержки и множественность перебранных вариантов, разбирается в главе о бэктестинге и переобучении.</p>
+<p>Результат удивляет. При <span class="math inline">\(R^2\)</span> ниже нуля стратегия на прогнозах LightGBM приносит 5,9% в год против 3,6% у индекса. Мы перебрали 18 сочетаний гиперпараметров, и в 13 из них стратегия обгоняет индекс; годовая доходность колеблется от 1,6% до 7,7%. Неужели модель всё-таки что-то нашла?</p>
+<p>Разберём, откуда преимущество. Из 2,3 п. п. годового преимущества 2,8 п. п. даёт один-единственный день: накануне 24 февраля 2022 г. модель оказалась вне рынка, и стратегия избежала падения индекса на 33% (лог-доходность −0,40). После сильного падения и всплеска волатильности 21–22 февраля модель прогнозировала отрицательную доходность, и это совпало с одним из крупнейших обвалов в истории рынка. Совпадение осмысленное (при высокой волатильности модель осторожнее), но построено на одном эпизоде, который не повторится в той же форме.</p>
+<p>Кроме того, стратегия меняет позицию около 100 раз в год. Если каждая смена позиции стоит 0,1% (комиссии и спред), годовая доходность стратегии падает до −4,1%, ниже, чем у индекса. И наконец, сравнение неполное: индекс IMOEX не учитывает дивиденды, которые получает держатель акций, а деньги вне рынка в нашем расчёте не приносят дохода, хотя на самом деле их можно разместить по ставке денежного рынка. Как правильно учитывать бенчмарк, издержки и множественность перебранных вариантов, разбирается в главе о бэктестинге и переобучении.</p>
 </section><section id="итоги" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="итоги">Итоги</h2>
 <ul>
 <li>Задача прогноза начинается с временной оси: признаки строки <span class="math inline">\(t\)</span> используют только данные до конца дня <span class="math inline">\(t\)</span>, цель – величина из будущего, например <code>r.shift(-1)</code>.</li>

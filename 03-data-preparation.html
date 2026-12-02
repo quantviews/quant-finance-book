@@ -750,19 +750,19 @@ k = 1 - \frac{D}{P}.
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>surv.<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       все бумаги  только выжившие  число бумаг</span></span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; год                                           </span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2016       0.509            0.598           68</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2017       0.046            0.066           68</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2018       0.032            0.038           67</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2019       0.265            0.276           68</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2020       0.231            0.221           66</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2021       0.289            0.342           75</span></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2022      -0.305           -0.276           79</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2016       0.510            0.599           68</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2017       0.047            0.067           68</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2018       0.033            0.038           67</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2019       0.266            0.276           68</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2020       0.232            0.221           66</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2021       0.291            0.342           75</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2022      -0.304           -0.276           79</span></span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2023       0.680            0.704           75</span></span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2024      -0.027           -0.005           79</span></span>
 <span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2025      -0.047           -0.044           75</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>За 2016–2025 гг. средняя годовая доходность (с учётом дивидендов, равные веса) по всем бумагам составила 16,7%, а только по «выжившим» – 19,2%. Ошибка выжившего добавляет около 2,5 процентного пункта в год – и это при том, что в наших данных только 17 ушедших бумаг из примерно ста. В полной истории рынка ушедших компаний гораздо больше, и эффект сильнее.</p>
+<p>За 2016–2025 гг. средняя годовая доходность (с учётом дивидендов, равные веса) по всем бумагам составила 16,8%, а только по «выжившим» – 19,2%. Ошибка выжившего добавляет около 2,4 процентного пункта в год – и это при том, что в наших данных только 17 ушедших бумаг из примерно ста. В полной истории рынка ушедших компаний гораздо больше, и эффект сильнее.</p>
 <p>Важная деталь в коде: для бумаги, ушедшей с биржи в течение года, мы берём доходность до последнего дня торгов. На практике инвестор при делистинге может получить и меньше – например, если выкуп проходит по цене ниже рыночной или бумаги перестают торговаться совсем. Поэтому даже наша оценка ошибки выжившего скорее занижена.</p>
 </section><section id="sec-gaps" class="level2" data-number="3.5"><h2 data-number="3.5" class="anchored" data-anchor-id="sec-gaps">
 <span class="header-section-number">3.5</span> Пропуски, остановки торгов и выбросы</h2>
@@ -776,9 +776,9 @@ k = 1 - \frac{D}{P}.
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; date</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2022-03-24    27.0</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2008-01-09    12.0</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2009-01-12    12.0</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2011-01-11    12.0</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2006-01-10    11.0</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2011-01-11    12.0</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2006-01-10    11.0</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2007-01-09    11.0</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Name: date, dtype: float64</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -799,7 +799,7 @@ k = 1 - \frac{D}{P}.
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>stock_gaps.head(<span class="dv">8</span>)</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ticker</span></span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; POLY    39</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; OZON    34</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; OZON    35</span></span>
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; HEAD    33</span></span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; YDEX    27</span></span>
 <span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; VKCO    23</span></span>

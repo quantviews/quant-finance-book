@@ -497,8 +497,8 @@ window.Quarto = {
   
 
 
-</header><p>Если индекс Московской биржи сегодня вырос, стоит ли ждать роста и завтра? Посчитаем корреляцию между дневной доходностью индекса IMOEX и доходностью предыдущего дня за всю историю индекса, с 22.09.1997 по 29.09.2026. Она равна 0,063: небольшая, но положительная и статистически значимая. Кажется, рынок обладает «инерцией», и на ней можно заработать.</p>
-<p>Посмотрим, однако, на отдельные годы. В 2022 г. та же корреляция была −0,17, то есть после роста чаще следовало падение. В 2023 г. она стала 0,15, в 2024 г. – 0,16, а в 2025 г. – −0,01. Правило «покупай после роста» в одни годы работало бы, в другие приносило бы убытки, и заранее не было бы известно, какой год наступил. Устойчива ли вообще зависимость доходности от прошлого? Как отличить настоящую закономерность от шума? И как построить прогноз, который не обманет на новых данных?</p>
+</header><p>Если индекс Московской биржи сегодня вырос, стоит ли ждать роста и завтра? Посчитаем корреляцию между дневной доходностью индекса IMOEX и доходностью предыдущего дня за всю историю индекса, с 22.09.1997 по 29.09.2026. Она равна 0,065: небольшая, но положительная и статистически значимая. Кажется, рынок обладает «инерцией», и на ней можно заработать.</p>
+<p>Посмотрим, однако, на отдельные годы. В 2022 г. та же корреляция была −0,17, то есть после роста чаще следовало падение. В 2023 г. она стала 0,15, в 2024 г. – 0,17, а в 2025 г. – −0,01. Правило «покупай после роста» в одни годы работало бы, в другие приносило бы убытки, и заранее не было бы известно, какой год наступил. Устойчива ли вообще зависимость доходности от прошлого? Как отличить настоящую закономерность от шума? И как построить прогноз, который не обманет на новых данных?</p>
 <p>Эта глава вводит инструменты для ответа на такие вопросы: автокорреляционную функцию, тесты на стационарность и модели ARMA. Модели ARMA – отправная точка анализа временных рядов. Для доходностей акций они обычно показывают, что предсказать почти нечего. Этот отрицательный результат тоже важен: он задаёт планку, которую должна превзойти любая торговая стратегия. Зато для других рядов, например процентных спредов, модели ARMA описывают данные хорошо.</p>
 <div class="callout callout-style-simple callout-note callout-titled" title="В этой главе">
 <div class="callout-header d-flex align-content-center">
@@ -615,11 +615,11 @@ window.Quarto = {
 </div>
 </div>
 <p>Как читать эти графики? По горизонтали отложен лаг <span class="math inline">\(k\)</span> в торговых днях, по вертикали – коэффициент корреляции между значением ряда в день <span class="math inline">\(t\)</span> и его значением за <span class="math inline">\(k\)</span> дней до этого. Коэффициент корреляции безразмерен и лежит в пределах от <span class="math inline">\(-1\)</span> до <span class="math inline">\(1\)</span>, поэтому единицы измерения исходного ряда на графике не видны. На левой панели ряд – сами лог-доходности, на правой – их модули <span class="math inline">\(|r_t|\)</span>, то есть размер дневного движения индекса без учёта направления. Модуль измеряется в тех же единицах, что и доходность, – в долях единицы: <span class="math inline">\(|r_t| = 0{,}02\)</span> означает, что индекс за день изменился примерно на 2% вверх или вниз. В среднем с 2003 г. <span class="math inline">\(|r_t|\)</span> равен 1,2%, а в каждый десятый день превышает 2,5%. Столбик высотой около 0,3 на лаге 1 правой панели означает: если сегодня движение было крупнее обычного, то и завтра оно, скорее всего, будет крупнее обычного, хотя направление предсказать нельзя.</p>
-<p>Два графика устроены совсем по-разному. Автокорреляции самих доходностей малы: первая равна −0,011 при границе значимости ±0,025. За границу выходят 13 из 30 лагов, но это следствие большой выборки: наибольшая по модулю автокорреляция равна всего 0,061. Автокорреляции модулей, напротив, велики и убывают очень медленно: 0,27 на первом лаге, 0,23 на пятом и ещё 0,16 на тридцатом, то есть спустя полтора месяца торгов.</p>
+<p>Два графика устроены совсем по-разному. Автокорреляции самих доходностей малы: первая равна −0,008 при границе значимости ±0,025. За границу выходят 11 из 30 лагов, но это следствие большой выборки: наибольшая по модулю автокорреляция равна всего 0,060. Автокорреляции модулей, напротив, велики и убывают очень медленно: 0,26 на первом лаге, 0,24 на пятом и ещё 0,15 на тридцатом, то есть спустя полтора месяца торгов.</p>
 <p>Насколько эта картина устойчива? Модули доходности чувствительны к экстремальным дням, а их в выборке немало: 24.02.2022 лог-доходность индекса составила −0,40 (падение на 33%), осенью 2008 г. было несколько дней, когда индекс за день падал или рос на 15–30%. Кроме того, волатильность в кризисные годы в разы выше, чем в спокойные. Если выборка объединяет такие периоды, модули доходности коррелированы на любых лагах просто потому, что в бурный год они все большие, а в спокойный – все малые. Проверим это:</p>
 <ul>
 <li>без 2008–2009 и 2022 гг. автокорреляция модулей равна 0,21 на первом лаге и 0,10 на тридцатом;</li>
-<li>внутри спокойного периода 2010–2019 гг. – 0,17 и 0,09;</li>
+<li>внутри спокойного периода 2010–2019 гг. – 0,16 и 0,07;</li>
 <li>для рангов модулей, на которые выбросы не влияют, – 0,16 и 0,13.</li>
 </ul>
 <p>Автокорреляция модулей на первых лагах остаётся на порядок выше границы значимости при любой проверке: кластеризация волатильности – не артефакт нескольких кризисов. Но «длинный хвост» коррелограммы на лагах 20–30 в заметной мере создают смены режима между годами. Отличать кратковременные всплески волатильности от долгих смен её уровня придётся и в следующей главе, при оценке моделей GARCH.</p>
@@ -667,42 +667,42 @@ Q(m) = T(T+2)\sum_{k=1}^{m}\frac{\hat\rho_k^2}{T-k}.
 <div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_6a393" class="cell caption-top table table-sm table-striped small">
+<table id="T_bc41e" class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th id="T_6a393_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Период</th>
-<th id="T_6a393_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Наблюдений</th>
-<th id="T_6a393_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ACF(1)</th>
-<th id="T_6a393_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Граница ±1,96/√T</th>
-<th id="T_6a393_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">p-значение Q(10)</th>
+<th id="T_bc41e_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Период</th>
+<th id="T_bc41e_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Наблюдений</th>
+<th id="T_bc41e_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">ACF(1)</th>
+<th id="T_bc41e_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Граница ±1,96/√T</th>
+<th id="T_bc41e_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">p-значение Q(10)</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td id="T_6a393_row0_col0" class="data row0 col0">1997–2026</td>
-<td id="T_6a393_row0_col1" class="data row0 col1">7&nbsp;221</td>
-<td id="T_6a393_row0_col2" class="data row0 col2">0,063</td>
-<td id="T_6a393_row0_col3" class="data row0 col3">0,023</td>
-<td id="T_6a393_row0_col4" class="data row0 col4">&lt;0,0001</td>
+<td id="T_bc41e_row0_col0" class="data row0 col0">1997–2026</td>
+<td id="T_bc41e_row0_col1" class="data row0 col1">7&nbsp;263</td>
+<td id="T_bc41e_row0_col2" class="data row0 col2">0,065</td>
+<td id="T_bc41e_row0_col3" class="data row0 col3">0,023</td>
+<td id="T_bc41e_row0_col4" class="data row0 col4">&lt;0,0001</td>
 </tr>
 <tr class="even">
-<td id="T_6a393_row1_col0" class="data row1 col0">2003–2026</td>
-<td id="T_6a393_row1_col1" class="data row1 col1">5&nbsp;915</td>
-<td id="T_6a393_row1_col2" class="data row1 col2">−0,011</td>
-<td id="T_6a393_row1_col3" class="data row1 col3">0,025</td>
-<td id="T_6a393_row1_col4" class="data row1 col4">0,0031</td>
+<td id="T_bc41e_row1_col0" class="data row1 col0">2003–2026</td>
+<td id="T_bc41e_row1_col1" class="data row1 col1">5&nbsp;945</td>
+<td id="T_bc41e_row1_col2" class="data row1 col2">−0,008</td>
+<td id="T_bc41e_row1_col3" class="data row1 col3">0,025</td>
+<td id="T_bc41e_row1_col4" class="data row1 col4">0,0839</td>
 </tr>
 <tr class="odd">
-<td id="T_6a393_row2_col0" class="data row2 col0">2010–2026</td>
-<td id="T_6a393_row2_col1" class="data row2 col1">4&nbsp;186</td>
-<td id="T_6a393_row2_col2" class="data row2 col2">−0,035</td>
-<td id="T_6a393_row2_col3" class="data row2 col3">0,030</td>
-<td id="T_6a393_row2_col4" class="data row2 col4">0,0602</td>
+<td id="T_bc41e_row2_col0" class="data row2 col0">2010–2026</td>
+<td id="T_bc41e_row2_col1" class="data row2 col1">4&nbsp;203</td>
+<td id="T_bc41e_row2_col2" class="data row2 col2">−0,035</td>
+<td id="T_bc41e_row2_col3" class="data row2 col3">0,030</td>
+<td id="T_bc41e_row2_col4" class="data row2 col4">0,0912</td>
 </tr>
 <tr class="even">
-<td id="T_6a393_row3_col0" class="data row3 col0">2015–2026</td>
-<td id="T_6a393_row3_col1" class="data row3 col1">2&nbsp;943</td>
-<td id="T_6a393_row3_col2" class="data row3 col2">−0,053</td>
-<td id="T_6a393_row3_col3" class="data row3 col3">0,036</td>
-<td id="T_6a393_row3_col4" class="data row3 col4">0,0046</td>
+<td id="T_bc41e_row3_col0" class="data row3 col0">2015–2026</td>
+<td id="T_bc41e_row3_col1" class="data row3 col1">2&nbsp;952</td>
+<td id="T_bc41e_row3_col2" class="data row3 col2">−0,052</td>
+<td id="T_bc41e_row3_col3" class="data row3 col3">0,036</td>
+<td id="T_bc41e_row3_col4" class="data row3 col4">0,0047</td>
 </tr>
 </tbody>
 </table>
@@ -711,7 +711,7 @@ Q(m) = T(T+2)\sum_{k=1}^{m}\frac{\hat\rho_k^2}{T-k}.
 </figure>
 </div>
 </div>
-<p>За всю историю индекса первая автокорреляция положительна, а тест уверенно отвергает отсутствие автокорреляции. Но почти весь этот эффект создают 1997–2002 гг., когда рынок был узким и цены многих акций индекса отставали от новостей. С 2003 г. первая автокорреляция отрицательна (−0,011), а с 2015 г. равна −0,053. Для периода с 2010 г. p-значение 0,06, и на уровне 5% гипотеза об отсутствии автокорреляции не отвергается.</p>
+<p>За всю историю индекса первая автокорреляция положительна, а тест уверенно отвергает отсутствие автокорреляции. Но почти весь этот эффект создают 1997–2002 гг., когда рынок был узким и цены многих акций индекса отставали от новостей. С 2003 г. первая автокорреляция отрицательна (−0,008), а с 2015 г. равна −0,052. Для периода с 2010 г. p-значение 0,09, и на уровне 5% гипотеза об отсутствии автокорреляции не отвергается.</p>
 <p>Какой из этого вывод? Автокорреляция доходностей существует, но она мала, меняет знак и зависит от выбранного периода. Малое p-значение на длинной выборке говорит лишь о том, что корреляция, скорее всего, не равна нулю в точности. Оно ничего не говорит о том, достаточно ли она велика, чтобы на ней заработать после комиссий.</p>
 </section><section id="автокорреляция-по-годам" class="level3 page-columns page-full" data-number="7.1.4"><h3 data-number="7.1.4" class="anchored" data-anchor-id="автокорреляция-по-годам">
 <span class="header-section-number">7.1.4</span> Автокорреляция по годам</h3>
@@ -750,8 +750,8 @@ Q(m) = T(T+2)\sum_{k=1}^{m}\frac{\hat\rho_k^2}{T-k}.
 </div>
 </div>
 </div>
-<p>Из 29 лет с 1998 г. первая автокорреляция была отрицательной в 9, а по модулю превышала 0,1 в 10. Устойчиво положительной она была только в 1998–2003 гг., на узком рынке тех лет. С 2004 г. отрицательных лет 9 из 23, а самые большие по модулю значения обоих знаков пришлись на последние годы: −0,17 в 2022 г., 0,15 и 0,16 в 2023 и 2024 гг.</p>
-<p>Обратите внимание на парадокс. Средняя по годам автокорреляция с 2004 г. положительна (0,009), а посчитанная по всему периоду с 2003 г. – отрицательна (−0,011). Объединённая оценка придаёт больший вес годам с высокой волатильностью, а в бурном 2022 г. автокорреляция была сильно отрицательной. Если вывод о знаке зависимости меняется от способа усреднения, устойчивой закономерности, скорее всего, нет. Это типичная картина для ликвидного рынка: если бы устойчивая автокорреляция существовала, участники быстро бы её использовали и тем самым устранили.</p>
+<p>Из 29 лет с 1998 г. первая автокорреляция была отрицательной в 10, а по модулю превышала 0,1 в 10. Устойчиво положительной она была только в 1998–2003 гг., на узком рынке тех лет. С 2004 г. отрицательных лет 10 из 23, а самые большие по модулю значения обоих знаков пришлись на последние годы: −0,17 в 2022 г., 0,15 и 0,17 в 2023 и 2024 гг.</p>
+<p>Обратите внимание на парадокс. Средняя по годам автокорреляция с 2004 г. положительна (0,010), а посчитанная по всему периоду с 2003 г. – отрицательна (−0,008). Объединённая оценка придаёт больший вес годам с высокой волатильностью, а в бурном 2022 г. автокорреляция была сильно отрицательной. Если вывод о знаке зависимости меняется от способа усреднения, устойчивой закономерности, скорее всего, нет. Это типичная картина для ликвидного рынка: если бы устойчивая автокорреляция существовала, участники быстро бы её использовали и тем самым устранили.</p>
 <p>Похожую проверку можно провести на недельных и месячных доходностях. Автокорреляции на более длинных горизонтах иногда оказываются больше, но и наблюдений становится в 5 и в 20 раз меньше, поэтому граница значимости расширяется во столько же корней раз. Классическую проверку гипотезы случайного блуждания через сравнение дисперсий доходностей на разных горизонтах предложили <span class="citation" data-cites="lo1988">Lo и MacKinlay (<a href="references.html#ref-lo1988" role="doc-biblioref">1988 г.</a>)</span>. Мы вернёмся к этой идее в упражнениях.</p>
 <div class="no-row-height column-margin column-container"></div></section></section><section id="sec-stationarity" class="level2" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="sec-stationarity">
 <span class="header-section-number">7.2</span> Стационарность</h2>
@@ -894,22 +894,22 @@ p_t = \mu + p_{t-1} + \varepsilon_t.
 <div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_84237" class="cell caption-top table table-sm table-striped small">
+<table id="T_cb91f" class="cell caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_84237_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">ADF, p</th>
-<th id="T_84237_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">KPSS, p</th>
+<th id="T_cb91f_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">ADF, p</th>
+<th id="T_cb91f_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">KPSS, p</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<th id="T_84237_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Логарифм цены</th>
-<td id="T_84237_row0_col0" class="data row0 col0">0,088</td>
-<td id="T_84237_row0_col1" class="data row0 col1">0,010</td>
+<th id="T_cb91f_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Логарифм цены</th>
+<td id="T_cb91f_row0_col0" class="data row0 col0">0,080</td>
+<td id="T_cb91f_row0_col1" class="data row0 col1">0,010</td>
 </tr>
 <tr class="even">
-<th id="T_84237_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Доходность</th>
-<td id="T_84237_row1_col0" class="data row1 col0">0,000</td>
-<td id="T_84237_row1_col1" class="data row1 col1">0,100</td>
+<th id="T_cb91f_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Доходность</th>
+<td id="T_cb91f_row1_col0" class="data row1 col0">0,000</td>
+<td id="T_cb91f_row1_col1" class="data row1 col1">0,100</td>
 </tr>
 </tbody>
 </table>
@@ -929,33 +929,33 @@ p_t = \mu + p_{t-1} + \varepsilon_t.
 <span><span class="co">#&gt;  Augmented Dickey-Fuller Test</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  log_p</span></span>
-<span><span class="co">#&gt; Dickey-Fuller = -3.0961, Lag order = 18, p-value = 0.1141</span></span>
+<span><span class="co">#&gt; Dickey-Fuller = -3.0896, Lag order = 18, p-value = 0.1169</span></span>
 <span><span class="co">#&gt; alternative hypothesis: stationary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/tseries/man/kpss.test.html">kpss.test</a></span><span class="op">(</span><span class="va">log_p</span>, null <span class="op">=</span> <span class="st">"Trend"</span><span class="op">)</span>  <span class="co"># H0: стационарность вокруг тренда</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  KPSS Test for Trend Stationarity</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  log_p</span></span>
-<span><span class="co">#&gt; KPSS Trend = 2.448, Truncation lag parameter = 11, p-value = 0.01</span></span>
+<span><span class="co">#&gt; KPSS Trend = 2.4534, Truncation lag parameter = 11, p-value = 0.01</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/tseries/man/adf.test.html">adf.test</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Augmented Dickey-Fuller Test</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  r</span></span>
-<span><span class="co">#&gt; Dickey-Fuller = -17.862, Lag order = 18, p-value = 0.01</span></span>
+<span><span class="co">#&gt; Dickey-Fuller = -18.178, Lag order = 18, p-value = 0.01</span></span>
 <span><span class="co">#&gt; alternative hypothesis: stationary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/tseries/man/kpss.test.html">kpss.test</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  KPSS Test for Level Stationarity</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; data:  r</span></span>
-<span><span class="co">#&gt; KPSS Level = 0.28387, Truncation lag parameter = 11, p-value = 0.1</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; KPSS Level = 0.27483, Truncation lag parameter = 11, p-value = 0.1</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>Для логарифма цены ADF не отвергает единичный корень (p = 0,09), а KPSS отвергает стационарность: цена ведёт себя как случайное блуждание. Для доходностей всё наоборот: ADF уверенно отвергает единичный корень, KPSS не отвергает стационарность. Результат зависит от спецификации теста. У логарифма цены есть снос вверх, поэтому в уравнение теста мы включили тренд (<code>regression="ct"</code>). Если оставить только константу, ADF для периода с 2003 г. даёт p = 0,042 и формально отвергает единичный корень на уровне 5%, хотя по всей истории индекса с трендом p = 0,66. Пограничные p-значения теста на единичный корень – повод не для уверенного вывода, а для проверки его устойчивости к спецификации и периоду.</p>
+<p>Для логарифма цены ADF не отвергает единичный корень (p = 0,08), а KPSS отвергает стационарность: цена ведёт себя как случайное блуждание. Для доходностей всё наоборот: ADF уверенно отвергает единичный корень, KPSS не отвергает стационарность. Результат зависит от спецификации теста. У логарифма цены есть снос вверх, поэтому в уравнение теста мы включили тренд (<code>regression="ct"</code>). Если оставить только константу, ADF для периода с 2003 г. даёт p = 0,041 и формально отвергает единичный корень на уровне 5%, хотя по всей истории индекса с трендом p = 0,65. Пограничные p-значения теста на единичный корень – повод не для уверенного вывода, а для проверки его устойчивости к спецификации и периоду.</p>
 <p>Табличные p-значения KPSS ограничены диапазоном от 0,01 до 0,1, поэтому значения 0,010 и 0,100 в таблице означают «0,01 или меньше» и «0,1 или больше».</p>
 <p>Стационарность доходностей по этим тестам не означает, что их свойства постоянны. Средняя доходность стационарна, а волатильность, как мы видели, меняется из года в год. Тесты на единичный корень проверяют только одну форму нестационарности.</p>
 </section></section><section id="sec-ar" class="level2" data-number="7.3"><h2 data-number="7.3" class="anchored" data-anchor-id="sec-ar">
@@ -1033,9 +1033,9 @@ h_{1/2} = \frac{\ln 0{,}5}{\ln \varphi}.
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ==============================================================================</span></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  coef    std err          z      P&gt;|z|      [0.025      0.975]</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; const          0.8193      0.837      0.979      0.328      -0.821       2.459</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ar.L1          0.8992      0.027     33.205      0.000       0.846       0.952</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; sigma2         0.8269      0.074     11.129      0.000       0.681       0.972</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; const          0.8193      0.836      0.980      0.327      -0.820       2.459</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ar.L1          0.8992      0.027     33.190      0.000       0.846       0.952</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; sigma2         0.8274      0.074     11.121      0.000       0.682       0.973</span></span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ==============================================================================</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -1058,11 +1058,11 @@ h_{1/2} = \frac{\ln 0{,}5}{\ln \varphi}.
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt;          ar1    mean</span></span>
-<span><span class="co">#&gt;       0.8992  0.8195</span></span>
-<span><span class="co">#&gt; s.e.  0.0369  0.7014</span></span>
+<span><span class="co">#&gt;       0.8991  0.8194</span></span>
+<span><span class="co">#&gt; s.e.  0.0369  0.7012</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; sigma^2 = 0.8378:  log likelihood = -203.38</span></span>
-<span><span class="co">#&gt; AIC=412.76   AICc=412.92   BIC=421.85</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; sigma^2 = 0.8383:  log likelihood = -203.43</span></span>
+<span><span class="co">#&gt; AIC=412.86   AICc=413.02   BIC=421.95</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1082,7 +1082,7 @@ h_{1/2} = \frac{\ln 0{,}5}{\ln \varphi}.
 <p>В выдаче statsmodels коэффициент <code>const</code> равен 0,82, и его легко принять за <span class="math inline">\(c\)</span> в формуле <a href="#eq-ar1" class="quarto-xref"><span>7.4</span></a>. На самом деле <code>ARIMA</code> в statsmodels (как и <code>Arima</code> в R, где он называется <code>mean</code> или <code>intercept</code>) оценивает <em>среднее ряда</em> <span class="math inline">\(\mu\)</span>. Свободный член уравнения равен <span class="math inline">\(c = \mu(1-\varphi) =\)</span> 0,083. Путаница ведёт к неверным прогнозам, если строить их вручную по формуле.</p>
 </div>
 </div>
-<p>А стационарен ли терм-спред вообще? Тест ADF даёт p = 0,065, то есть на уровне 5% единичный корень формально не отвергается. Причина – в малой мощности теста: у нас 153 месячных наблюдения, а <span class="math inline">\(\varphi\)</span> близко к единице. На таких данных ADF плохо отличает медленный возврат к среднему от случайного блуждания. Здесь помогает экономическая логика: спред между ставками одной и той же кривой не может неограниченно уходить в сторону, как цена акции. Поэтому модель AR(1) для него разумна, но к её прогнозам на дальний горизонт стоит относиться осторожно.</p>
+<p>А стационарен ли терм-спред вообще? Тест ADF даёт p = 0,064, то есть на уровне 5% единичный корень формально не отвергается. Причина – в малой мощности теста: у нас 153 месячных наблюдения, а <span class="math inline">\(\varphi\)</span> близко к единице. На таких данных ADF плохо отличает медленный возврат к среднему от случайного блуждания. Здесь помогает экономическая логика: спред между ставками одной и той же кривой не может неограниченно уходить в сторону, как цена акции. Поэтому модель AR(1) для него разумна, но к её прогнозам на дальний горизонт стоит относиться осторожно.</p>
 </section></section><section id="sec-ma" class="level2 page-columns page-full" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="sec-ma">
 <span class="header-section-number">7.4</span> Модель MA(1): неликвидная акция</h2>
 <section id="устройство-модели-1" class="level3" data-number="7.4.1"><h3 data-number="7.4.1" class="anchored" data-anchor-id="устройство-модели-1">
@@ -1225,21 +1225,21 @@ x_t = c + \sum_{i=1}^{p}\varphi_i x_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta
 <div class="cell-output-display">
 <style type="text/css">
 </style>
-<table id="T_0f358" class="cell caption-top table table-sm table-striped small">
+<table id="T_fd457" class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th colspan="3" id="T_0f358_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">AIC</th>
-<th colspan="3" id="T_0f358_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">BIC</th>
+<th colspan="3" id="T_fd457_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">AIC</th>
+<th colspan="3" id="T_fd457_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">BIC</th>
 </tr>
 <tr class="even">
 <th class="index_name level1" data-quarto-table-cell-role="th">q</th>
-<th id="T_0f358_level1_col0" class="col_heading level1 col0" data-quarto-table-cell-role="th">0</th>
-<th id="T_0f358_level1_col1" class="col_heading level1 col1" data-quarto-table-cell-role="th">1</th>
-<th id="T_0f358_level1_col2" class="col_heading level1 col2" data-quarto-table-cell-role="th">2</th>
-<th id="T_0f358_level1_col3" class="col_heading level1 col3" data-quarto-table-cell-role="th">0</th>
-<th id="T_0f358_level1_col4" class="col_heading level1 col4" data-quarto-table-cell-role="th">1</th>
-<th id="T_0f358_level1_col5" class="col_heading level1 col5" data-quarto-table-cell-role="th">2</th>
+<th id="T_fd457_level1_col0" class="col_heading level1 col0" data-quarto-table-cell-role="th">0</th>
+<th id="T_fd457_level1_col1" class="col_heading level1 col1" data-quarto-table-cell-role="th">1</th>
+<th id="T_fd457_level1_col2" class="col_heading level1 col2" data-quarto-table-cell-role="th">2</th>
+<th id="T_fd457_level1_col3" class="col_heading level1 col3" data-quarto-table-cell-role="th">0</th>
+<th id="T_fd457_level1_col4" class="col_heading level1 col4" data-quarto-table-cell-role="th">1</th>
+<th id="T_fd457_level1_col5" class="col_heading level1 col5" data-quarto-table-cell-role="th">2</th>
 </tr>
 <tr class="header">
 <th class="index_name level0" data-quarto-table-cell-role="th">p</th>
@@ -1253,31 +1253,31 @@ x_t = c + \sum_{i=1}^{p}\varphi_i x_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta
 </thead>
 <tbody>
 <tr class="odd">
-<th id="T_0f358_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">0</th>
-<td id="T_0f358_row0_col0" class="data row0 col0">0,0</td>
-<td id="T_0f358_row0_col1" class="data row0 col1">1,5</td>
-<td id="T_0f358_row0_col2" class="data row0 col2">2,4</td>
-<td id="T_0f358_row0_col3" class="data row0 col3">0,0</td>
-<td id="T_0f358_row0_col4" class="data row0 col4">7,8</td>
-<td id="T_0f358_row0_col5" class="data row0 col5">15,1</td>
+<th id="T_fd457_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">0</th>
+<td id="T_fd457_row0_col0" class="data row0 col0">0,0</td>
+<td id="T_fd457_row0_col1" class="data row0 col1">1,0</td>
+<td id="T_fd457_row0_col2" class="data row0 col2">1,3</td>
+<td id="T_fd457_row0_col3" class="data row0 col3">0,0</td>
+<td id="T_fd457_row0_col4" class="data row0 col4">7,4</td>
+<td id="T_fd457_row0_col5" class="data row0 col5">14,0</td>
 </tr>
 <tr class="even">
-<th id="T_0f358_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">1</th>
-<td id="T_0f358_row1_col0" class="data row1 col0">1,5</td>
-<td id="T_0f358_row1_col1" class="data row1 col1">1,9</td>
-<td id="T_0f358_row1_col2" class="data row1 col2">0,1</td>
-<td id="T_0f358_row1_col3" class="data row1 col3">7,8</td>
-<td id="T_0f358_row1_col4" class="data row1 col4">14,5</td>
-<td id="T_0f358_row1_col5" class="data row1 col5">19,1</td>
+<th id="T_fd457_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">1</th>
+<td id="T_fd457_row1_col0" class="data row1 col0">1,1</td>
+<td id="T_fd457_row1_col1" class="data row1 col1">0,0</td>
+<td id="T_fd457_row1_col2" class="data row1 col2">0,0</td>
+<td id="T_fd457_row1_col3" class="data row1 col3">7,4</td>
+<td id="T_fd457_row1_col4" class="data row1 col4">12,8</td>
+<td id="T_fd457_row1_col5" class="data row1 col5">19,1</td>
 </tr>
 <tr class="odd">
-<th id="T_0f358_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">2</th>
-<td id="T_0f358_row2_col0" class="data row2 col0">2,4</td>
-<td id="T_0f358_row2_col1" class="data row2 col1">0,0</td>
-<td id="T_0f358_row2_col2" class="data row2 col2">1,7</td>
-<td id="T_0f358_row2_col3" class="data row2 col3">15,1</td>
-<td id="T_0f358_row2_col4" class="data row2 col4">19,0</td>
-<td id="T_0f358_row2_col5" class="data row2 col5">27,1</td>
+<th id="T_fd457_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">2</th>
+<td id="T_fd457_row2_col0" class="data row2 col0">1,3</td>
+<td id="T_fd457_row2_col1" class="data row2 col1">0,0</td>
+<td id="T_fd457_row2_col2" class="data row2 col2">1,1</td>
+<td id="T_fd457_row2_col3" class="data row2 col3">14,0</td>
+<td id="T_fd457_row2_col4" class="data row2 col4">19,1</td>
+<td id="T_fd457_row2_col5" class="data row2 col5">26,5</td>
 </tr>
 </tbody>
 </table>
@@ -1299,15 +1299,15 @@ x_t = c + \sum_{i=1}^{p}\varphi_i x_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta
 <span><span class="co">#&gt; Series: train </span></span>
 <span><span class="co">#&gt; ARIMA(0,0,0) with zero mean </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; sigma^2 = 3.725:  log likelihood = -8776.97</span></span>
-<span><span class="co">#&gt; AIC=17555.94   AICc=17555.94   BIC=17562.29</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; sigma^2 = 3.702:  log likelihood = -8815.78</span></span>
+<span><span class="co">#&gt; AIC=17633.56   AICc=17633.56   BIC=17639.91</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>BIC выбирает модель ARMA(0, 0). Это константа плюс белый шум: лучший прогноз завтрашней доходности равен средней доходности. Ни одна из более сложных моделей не улучшает правдоподобие настолько, чтобы окупить дополнительные параметры. Например, ARMA(2, 2) по BIC хуже константы на 27,1.</p>
-<p>AIC штрафует мягче и выбирает ARMA(2, 1), но по AIC она лучше константы всего на 0,01, то есть модели практически равноценны. Посмотрите на оценки: коэффициент авторегрессии на первом лаге 0,77, коэффициент скользящего среднего −0,76. Они почти равны по модулю и противоположны по знаку, поэтому их вклады почти взаимно сокращаются. В простейшем случае ARMA(1, 1) в записи через оператор лага <span class="math inline">\(L\)</span> (<span class="math inline">\(Lx_t = x_{t-1}\)</span>) модель имеет вид <span class="math inline">\((1 - \varphi L)x_t = (1 + \theta L)\varepsilon_t\)</span>, и при <span class="math inline">\(\theta \approx -\varphi\)</span> множители слева и справа сокращаются, оставляя белый шум. Такое «сокращение корней» – частый признак того, что модель подогнана под шум. Вне выборки она ведёт себя соответственно: <span class="math inline">\(R^2_{OOS}\)</span> против исторического среднего равен −0,0054 (эту меру мы введём в разделе <a href="#sec-oos" class="quarto-xref"><span>7.7</span></a>).</p>
+<p>BIC выбирает модель ARMA(0, 0). Это константа плюс белый шум: лучший прогноз завтрашней доходности равен средней доходности. Ни одна из более сложных моделей не улучшает правдоподобие настолько, чтобы окупить дополнительные параметры. Например, ARMA(2, 2) по BIC хуже константы на 26,5.</p>
+<p>AIC штрафует мягче и выбирает ARMA(0, 0), но по AIC она лучше константы всего на 0,00, то есть модели практически равноценны. Посмотрите на оценки: коэффициент авторегрессии на первом лаге 3,70, коэффициент скользящего среднего 3,70. Они почти равны по модулю и противоположны по знаку, поэтому их вклады почти взаимно сокращаются. В простейшем случае ARMA(1, 1) в записи через оператор лага <span class="math inline">\(L\)</span> (<span class="math inline">\(Lx_t = x_{t-1}\)</span>) модель имеет вид <span class="math inline">\((1 - \varphi L)x_t = (1 + \theta L)\varepsilon_t\)</span>, и при <span class="math inline">\(\theta \approx -\varphi\)</span> множители слева и справа сокращаются, оставляя белый шум. Такое «сокращение корней» – частый признак того, что модель подогнана под шум. Вне выборки она ведёт себя соответственно: <span class="math inline">\(R^2_{OOS}\)</span> против исторического среднего равен −0,0002 (эту меру мы введём в разделе <a href="#sec-oos" class="quarto-xref"><span>7.7</span></a>).</p>
 <p>Этот результат согласуется с первым разделом главы: линейная память в дневных доходностях индекса слишком слаба, чтобы на ней строить модель.</p>
 </section></section><section id="sec-diagnostics" class="level2" data-number="7.6"><h2 data-number="7.6" class="anchored" data-anchor-id="sec-diagnostics">
 <span class="header-section-number">7.6</span> Диагностика остатков</h2>
@@ -1322,13 +1322,13 @@ x_t = c + \sum_{i=1}^{p}\varphi_i x_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Остатки"</span>: acorr_ljungbox(resid, lags<span class="op">=</span>[<span class="dv">10</span>], model_df<span class="op">=</span>df_model)[<span class="st">"lb_pvalue"</span>].iloc[<span class="dv">0</span>],</span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Квадраты остатков"</span>: acorr_ljungbox(resid<span class="op">**</span><span class="dv">2</span>, lags<span class="op">=</span>[<span class="dv">10</span>], model_df<span class="op">=</span>df_model)[<span class="st">"lb_pvalue"</span>].iloc[<span class="dv">0</span>],</span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>}, name<span class="op">=</span><span class="st">"p-значение Q(10)"</span>)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Остатки               1.789733e-03</span></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Квадраты остатков    3.968749e-287</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Остатки               7.097443e-02</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Квадраты остатков    1.178339e-267</span></span>
 <span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Name: p-значение Q(10), dtype: float64</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>По остаткам тест даёт p = 0,0018, то есть формально какая-то автокорреляция в них осталась. Мы уже знаем её природу: на длинной выборке значимыми оказываются автокорреляции порядка сотых, которые меняют знак от года к году. Информационные критерии, которые учитывают размер эффекта, а не только его значимость, сочли, что моделировать её не стоит.</p>
-<p>Намного важнее результат для квадратов остатков. Для них статистика <span class="math inline">\(Q(10)\)</span> равна 1&nbsp;365, а p-значение неотличимо от нуля. Остатки некоррелированы, но не независимы: их размах сильно зависит от прошлого. Модель ARMA описывает условное среднее и предполагает постоянную дисперсию шока, а у доходностей она явно меняется. Такой эффект называют условной гетероскедастичностью, и для него нужны модели ARCH и GARCH из следующей главы.</p>
+<p>По остаткам тест даёт p = 0,0710, то есть формально какая-то автокорреляция в них осталась. Мы уже знаем её природу: на длинной выборке значимыми оказываются автокорреляции порядка сотых, которые меняют знак от года к году. Информационные критерии, которые учитывают размер эффекта, а не только его значимость, сочли, что моделировать её не стоит.</p>
+<p>Намного важнее результат для квадратов остатков. Для них статистика <span class="math inline">\(Q(10)\)</span> равна 1&nbsp;275, а p-значение неотличимо от нуля. Остатки некоррелированы, но не независимы: их размах сильно зависит от прошлого. Модель ARMA описывает условное среднее и предполагает постоянную дисперсию шока, а у доходностей она явно меняется. Такой эффект называют условной гетероскедастичностью, и для него нужны модели ARCH и GARCH из следующей главы.</p>
 </section><section id="sec-oos" class="level2 page-columns page-full" data-number="7.7"><h2 data-number="7.7" class="anchored" data-anchor-id="sec-oos">
 <span class="header-section-number">7.7</span> Прогноз вне выборки</h2>
 <section id="как-устроен-честный-прогноз" class="level3 page-columns page-full" data-number="7.7.1"><h3 data-number="7.7.1" class="anchored" data-anchor-id="как-устроен-честный-прогноз">
@@ -1387,15 +1387,15 @@ R^2_{OOS} = 1 - \frac{\sum_t (r_t - \hat r_t)^2}{\sum_t (r_t - \bar r_t)^2},
 <span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Доля верно угаданных знаков"</span>: np.mean(np.sign(pred) <span class="op">==</span> np.sign(actual)),</span>
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Доля дней роста"</span>: np.mean(actual <span class="op">&gt;</span> <span class="dv">0</span>),</span>
 <span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>}).<span class="bu">round</span>(<span class="dv">4</span>)</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; φ в AR(1)                      0.0111</span></span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R² OOS против среднего        -0.0019</span></span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R² OOS против нуля            -0.0031</span></span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Доля верно угаданных знаков    0.5270</span></span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Доля дней роста                0.5317</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; φ в AR(1)                      0.0148</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R² OOS против среднего        -0.0025</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; R² OOS против нуля            -0.0037</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Доля верно угаданных знаков    0.5284</span></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Доля дней роста                0.5325</span></span>
 <span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dtype: float64</span></span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Оценка <span class="math inline">\(\varphi\)</span> на обучающем периоде – 0,011, почти ноль. На 1&nbsp;687 днях теста модель AR(1) проигрывает обоим эталонам: <span class="math inline">\(R^2_{OOS}\)</span> против исторического среднего равен −0,0019, против нуля – −0,0031. Модель угадывает знак доходности в 52,7% дней, при том что доля дней роста в тестовом периоде – 53,2%. Ничего удивительного: прогноз модели положителен в 99% дней, и почти весь «успех» в угадывании знака объясняется тем, что рынок растёт чаще, чем падает.</p>
+<p>Оценка <span class="math inline">\(\varphi\)</span> на обучающем периоде – 0,015, почти ноль. На 1&nbsp;692 днях теста модель AR(1) проигрывает обоим эталонам: <span class="math inline">\(R^2_{OOS}\)</span> против исторического среднего равен −0,0025, против нуля – −0,0037. Модель угадывает знак доходности в 52,8% дней, при том что доля дней роста в тестовом периоде – 53,3%. Ничего удивительного: прогноз модели положителен в 98% дней, и почти весь «успех» в угадывании знака объясняется тем, что рынок растёт чаще, чем падает.</p>
 <p>Это типичный результат. <span class="citation" data-cites="welch2008">Welch и Goyal (<a href="references.html#ref-welch2008" role="doc-biblioref">2008 г.</a>)</span> показали, что десятки переменных, которые в литературе считались предикторами доходности американского рынка, вне выборки обычно не превосходят историческое среднее. Отрицательный <span class="math inline">\(R^2_{OOS}\)</span> простых моделей – не провал анализа, а честная характеристика рынка и планка для любой торговой стратегии, о чём подробнее пойдёт речь в главе о бэктестинге.</p>
 <div class="no-row-height column-margin column-container"></div></section><section id="терм-спред" class="level3" data-number="7.7.3"><h3 data-number="7.7.3" class="anchored" data-anchor-id="терм-спред">
 <span class="header-section-number">7.7.3</span> Терм-спред</h3>
