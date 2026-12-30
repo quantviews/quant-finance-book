@@ -32,6 +32,7 @@
 - [Ноутбук практики](04-accounting-data/practice-04.ipynb).
 - [CSV эмитентов для работы без сети](04-accounting-data/data/issuers_2018_2025.csv) и [выборка RFSD](https://github.com/quantviews/quant-finance-book/raw/main/data/rfsd_sample.parquet): сохранить в папку `data` рядом с ноутбуком.
 - [Описание занятия и сборка](04-accounting-data/README.md).
+- [Сдать практику 4 через Google-форму](https://forms.gle/4uMt1qG4CFYB2y7a6).
 
 ## Пятое занятие · 4 декабря 2026 · отраслевой анализ
 

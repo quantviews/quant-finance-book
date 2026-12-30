@@ -31,7 +31,7 @@ SAMPLE_URL = f"{RAW}/{SAMPLE_COMMIT}/data/rfsd_sample.parquet"
 ISSUERS_CSV = "issuers_2018_2025.csv"
 ISSUERS_URL = f"{RAW}/main/lessons/04-accounting-data/data/{ISSUERS_CSV}"
 SHEET_URL = "https://docs.google.com/spreadsheets/d/1jDm3lILAcKnvIehthge5Q3NfrHSzqmem/edit?usp=sharing"
-FORM_URL = None   # Google-форма сдачи практики 4; None – «способ сдачи объявит преподаватель»
+FORM_URL = "https://forms.gle/4uMt1qG4CFYB2y7a6"   # Google-форма сдачи практики 4; None – «способ сдачи объявит преподаватель»
 YEAR = 2025
 # Версия полного RFSD на Hugging Face (v3), на которой посчитаны материалы
 HF_REV = json.loads((BOOK / "data" / "rfsd_snapshot.json").read_text(encoding="utf-8"))["hf_sha"]
